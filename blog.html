@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Blog & Insights | NexusTech Tech Leadership</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --gradient-start: #0ea5e9; /* Vibrant cyan */
+            --gradient-end: #8b5cf6;   /* Deep indigo */
+            --coral: #f97316;          /* Energetic accent */
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --text-dark: #0f172a;
+            --text-gray: #64748b;
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 50px -15px rgba(139, 92, 246, 0.4);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --border-radius: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 2rem; }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.2rem;
+        }
+        .nav-menu a {
+            font-weight: 600;
+            color: var(--text-dark);
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: var(--gradient-end);
+        }
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-end);
+            transition: width 0.3s ease;
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            padding: 9rem 0 7rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--white);
+            color: var(--gradient-end);
+            padding: 1.1rem 2.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.15rem;
+            transition: all 0.35s ease;
+            box-shadow: var(--shadow);
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Sections */
+        .section {
+            padding: 7rem 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 3.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--coral));
+            border-radius: 2px;
+        }
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .article-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s;
+        }
+        .article-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .article-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .article-meta {
+            padding: 1.5rem 2rem 0;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .article-title {
+            padding: 0 2rem 1.5rem;
+            font-size: 1.7rem;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+        .article-excerpt {
+            padding: 0 2rem 2rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+        .article-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin: 0 2rem 2rem;
+            font-weight: 600;
+            color: var(--gradient-end);
+            transition: gap 0.3s;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+        }
+        .article-btn:hover {
+            gap: 1rem;
+            background: rgba(139, 92, 246, 0.1);
+        }
+        .topics-grid {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+        .topic-tag {
+            background: var(--glass-bg);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            color: var(--gradient-end);
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s;
+        }
+        .topic-tag:hover {
+            background: var(--gradient-end);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 7rem 0;
+            text-align: center;
+            color: var(--white);
+        }
+        .cta h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        .cta p {
+            max-width: 750px;
+            margin: 0 auto 2.8rem;
+            opacity: 0.85;
+            font-size: 1.25rem;
+        }
+        .btn-cta {
+            background: var(--coral);
+            color: var(--white);
+        }
+        .btn-cta:hover {
+            background: #e05d0a;
+        }
+
+        /* Footer */
+        footer {
+            background: #0f172a;
+            padding: 5rem 0 2.5rem;
+            color: #cbd5e1;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 1.8rem;
+            font-size: 1.4rem;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.9rem;
+        }
+        .footer-links a {
+            color: #94a3b8;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--gradient-start);
+        }
+        .social {
+            display: flex;
+            gap: 1.3rem;
+            margin-top: 1.8rem;
+        }
+        .social a {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        .social a:hover {
+            background: var(--gradient-end);
+            transform: translateY(-3px);
+        }
+        .social i {
+            color: white;
+            font-size: 1.1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e293b;
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .articles-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { flex-direction: column; gap: 1rem; }
+            .hero { padding: 6rem 0 5rem; }
+            .hero h1 { font-size: 2.6rem; }
+            .section-title { font-size: 2.4rem; }
+            .topics-grid { flex-direction: column; align-items: center; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .btn { padding: 0.9rem 2rem; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">NexusTech</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="case-studies.html">Case Studies</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Insights & Thought Leadership</h1>
+            <p>Deep dives from our CTO and engineers on emerging technologies, strategies, and trends shaping enterprise IT.</p>
+            <a href="#topics" class="btn">Explore Topics</a>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Latest Articles</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.2rem; color: var(--text-gray);">
+                Actionable intelligence from the front lines of innovation—helping leaders navigate AI, cybersecurity, and digital transformation.
+            </p>
+            <div class="articles-grid">
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="AI Governance" class="article-image">
+                    <div class="article-meta">
+                        <i class="fas fa-calendar-alt"></i> October 20, 2023 | <i class="fas fa-user"></i> Dr. Elena Vasquez
+                    </div>
+                    <h3 class="article-title">Ethical AI Governance: Balancing Innovation and Responsibility</h3>
+                    <p class="article-excerpt">As enterprises adopt generative AI at scale, governance frameworks become critical. We explore EU AI Act compliance, bias mitigation strategies, and real-world implementations that reduced ethical risks by 75% for Fortune 500 clients.</p>
+                    <a href="#" class="article-btn">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Quantum Security" class="article-image">
+                    <div class="article-meta">
+                        <i class="fas fa-calendar-alt"></i> September 15, 2023 | <i class="fas fa-user"></i> Raj Patel, CTO
+                    </div>
+                    <h3 class="article-title">Quantum-Resistant Cryptography: Preparing for the Post-Quantum Era</h3>
+                    <p class="article-excerpt">Quantum computing threatens RSA and ECC encryption. This technical deep dive covers NIST-approved algorithms, hybrid migration paths, and how we secured a banking client's $2B assets against future threats.</p>
+                    </p>
+                    <a href="#" class="article-btn">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sustainable Cloud" class="article-image">
+                    <div class="article-meta">
+                        <i class="fas fa-calendar-alt"></i> August 5, 2023 | <i class="fas fa-user"></i> Sophia Chen, COO
+                    </div>
+                    <h3 class="article-title">Sustainable Cloud: Reducing Carbon Footprint in Enterprise Infrastructure</h3>
+                    <p class="article-excerpt">Data centers consume 2% of global electricity. We analyze green cloud strategies, AWS/Google Carbon Footprint tools, and case studies where clients achieved 30% emissions reduction without performance trade-offs.</p>
+                    </p>
+                    <a href="#" class="article-btn">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="article-card">
+                    <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="DevOps Evolution" class="article-image">
+                    <div class="article-meta">
+                        <i class="fas fa-calendar-alt"></i> July 22, 2023 | <i class="fas fa-user"></i> Marcus Lee, CSO
+                    </div>
+                    <h3 class="article-title">The Evolution of DevSecOps: Integrating Security in CI/CD Pipelines</h3>
+                    <p class="article-excerpt">Shift-left security is essential for modern development. This guide covers GitHub Actions integration, SAST/DAST tools, and how we reduced vulnerability exposure by 90% for a fintech client's deployment pipeline.</p>
+                    </p>
+                    <a href="#" class="article-btn">Read Full Article <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--white);">
+        <div class="container">
+            <h2 class="section-title" id="topics">Explore Topics</h2>
+            <div class="topics-grid">
+                <a href="#" class="topic-tag">AI & Machine Learning</a>
+                <a href="#" class="topic-tag">Cybersecurity</a>
+                <a href="#" class="topic-tag">Cloud Computing</a>
+                <a href="#" class="topic-tag">DevOps & SRE</a>
+                <a href="#" class="topic-tag">Data Analytics</a>
+                <a href="#" class="topic-tag">Digital Transformation</a>
+                <a href="#" class="topic-tag">Quantum Computing</a>
+                <a href="#" class="topic-tag">Sustainability</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Stay Ahead of the Curve</h2>
+            <p>Subscribe for monthly insights delivered to your inbox—exclusive reports, webinars, and expert analysis.</p>
+            <a href="contact.html" class="btn btn-cta">Subscribe Now</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>NexusTech</h4>
+                    <p style="color: #94a3b8; margin-bottom: 1.8rem; line-height: 1.7;">
+                        Engineering the future of enterprise technology since 2010. Trusted by Fortune 500 companies across 50+ countries.
+                    </p>
+                    <div class="social">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services.html">AI & Machine Learning</a></li>
+                        <li><a href="services.html">Cloud Migration</a></li>
+                        <li><a href="services.html">Cybersecurity</a></li>
+                        <li><a href="services.html">DevOps & SRE</a></li>
+                        <li><a href="services.html">Data Engineering</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Compliance</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 NexusTech Solutions Inc. All rights reserved. | Enterprise IT Excellence
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
